@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 class_name Player
 
-@onready var sprite: AnimatedSprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $GhostSprite
 
-@export var DASH_SPEED: float = 1200.0
+
+@export var DASH_SPEED: float = 300.0
 
 var is_dashing: bool = false
 var dash_target: Vector2 = Vector2.ZERO
@@ -24,7 +25,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		sprite.play("dash")
 
 func _physics_process(delta: float) -> void:
-	print(sprite.animation)
 	if is_dashing:
 		var distance_to_target: float = global_position.distance_to(dash_target)
 		var step: float = DASH_SPEED * delta

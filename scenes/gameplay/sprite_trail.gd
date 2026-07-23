@@ -1,19 +1,19 @@
 extends Node
 
 @onready var player: Player = $".."
-@onready var sprite_2d: AnimatedSprite2D = $"../Sprite2D"
+@onready var ghost_sprite: AnimatedSprite2D = $"../GhostSprite"
 
 @export_group("Settings")
-@export_range(1, 10, 1) var frame_count_trigger: int = 1
 @export_range(1, 15, 1) var spacing: float = 3
+@export var texture: Texture2D
 
 var last_spawn_pos: Vector2 = Vector2.ZERO
 
-var spriteArray: Array[AnimatedSprite2D]
+var spriteArray: Array[Sprite2D]
 
 func setup_sprite_array():
 	for i in 40:
-		var new_sprite: AnimatedSprite2D = sprite_2d.duplicate()
+		var new_sprite: Sprite2D = Sprite2D.new()
 		new_sprite.z_index = 0
 		new_sprite.modulate.a = 0
 		get_tree().root.add_child.call_deferred(new_sprite)
@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	for i in range(ghost_sprite_count):
 		if spriteArray.is_empty():
 			break
-		var sprite: AnimatedSprite2D = spriteArray.pop_front() as AnimatedSprite2D
+		var sprite: Sprite2D = spriteArray.pop_front() as Sprite2D
 		var spawn_pos: Vector2 = last_spawn_pos + last_spawn_pos.direction_to(player_pos)*spacing*(i+1)
 		spawn_ghost(sprite, spawn_pos)
 		
@@ -45,12 +45,15 @@ func _process(delta: float) -> void:
 
 	last_spawn_pos = player_pos
 	
-func spawn_ghost(sprite: AnimatedSprite2D, pos: Vector2) -> void:
-	sprite.flip_h = sprite_2d.flip_h
+func spawn_ghost(sprite: Sprite2D, pos: Vector2) -> void:
+	sprite.texture = texture
+	sprite.flip_h = ghost_sprite.flip_h
 	sprite.global_position = pos
-	sprite.start_fading()
+	sprite.modulate.a = 0.8
+	var fade_tween: Tween = create_tween()
+	fade_tween.tween_property(sprite, "modulate:a", 0.0, 0.25)
 
-func recycle_sprite(sprite: AnimatedSprite2D):
+func recycle_sprite(sprite: Sprite2D):
 	get_tree().create_timer(0.4).timeout.connect(
 		func(): spriteArray.append(sprite)
 	)
