@@ -39,6 +39,10 @@ func _physics_process(delta: float) -> void:
 			var direction: Vector2 = global_position.direction_to(dash_target)
 			velocity = direction * DASH_SPEED
 			move_and_slide()
+			
+			if get_slide_collision_count() > 0:
+				is_dashing = false
+				sprite.play("idle")
 	
 	if velocity.x != 0:
 		sprite.flip_h = velocity.x < 0

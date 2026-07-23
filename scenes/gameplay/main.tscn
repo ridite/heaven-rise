@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://clv5hlvh551im"]
 
 [ext_resource type="PackedScene" uid="uid://njurkhujyd5g" path="res://scenes/gameplay/player.tscn" id="1_xe7y4"]
+[ext_resource type="PackedScene" uid="uid://c1h03nogtp6vb" path="res://scenes/gameplay/target_slime.tscn" id="2_v602q"]
 
 [node name="Main" type="Node2D" unique_id=1037183339]
 
 [node name="Player" parent="." unique_id=2082969390 instance=ExtResource("1_xe7y4")]
 position = Vector2(136, 98)
+
+[node name="TargetSlime" parent="." unique_id=717837844 instance=ExtResource("2_v602q")]
+position = Vector2(174, 98)
