@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://njurkhujyd5g"]
+
+[ext_resource type="Script" uid="uid://8qax5b4380t4" path="res://scenes/gameplay/player.gd" id="1_hrnqq"]
+[ext_resource type="Texture2D" uid="uid://ch0rq30xb086l" path="res://assets/sprites/ghost.png" id="1_wgl7f"]
+[ext_resource type="Texture2D" uid="uid://bp8ypxkye4tw5" path="res://assets/sprites/ghost_dash.png" id="2_03k2y"]
+[ext_resource type="Script" uid="uid://c7hccvbvqqau5" path="res://scenes/gameplay/sprite_trail.gd" id="3_0j0ot"]
+[ext_resource type="Script" uid="uid://n32jee31584e" path="res://scenes/gameplay/fade_sprite.gd" id="3_dap4h"]
+[ext_resource type="Texture2D" uid="uid://deqc47pjp70eb" path="res://assets/sprites/ghost_shadow.png" id="5_ki2oj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_olumy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_03k2y")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wgl7f")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hrnqq"]
+radius = 5.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2082969390]
+z_index = 100
+script = ExtResource("1_hrnqq")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1451989774]
+sprite_frames = SubResource("SpriteFrames_olumy")
+animation = &"dash"
+script = ExtResource("3_dap4h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055810596]
+shape = SubResource("CapsuleShape2D_hrnqq")
+
+[node name="SpriteTrail" type="Node" parent="." unique_id=552812135]
+script = ExtResource("3_0j0ot")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1692779680]
+position = Vector2(0, 6)
+texture = ExtResource("5_ki2oj")
