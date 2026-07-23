@@ -39,6 +39,7 @@ sprite_frames = SubResource("SpriteFrames_vx135")
 animation = &"needy"
 
 [node name="Need" type="Sprite2D" parent="." unique_id=1682587867]
+z_index = 100
 position = Vector2(0, -10)
 texture = ExtResource("3_nyggo")
 
