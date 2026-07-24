@@ -31,6 +31,8 @@ height = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2082969390]
 z_index = 100
+motion_mode = 1
+wall_min_slide_angle = 0.0
 script = ExtResource("1_hrnqq")
 
 [node name="GhostSprite" type="AnimatedSprite2D" parent="." unique_id=1451989774]

@@ -6,10 +6,10 @@
 
 [node name="Main" type="Node2D" unique_id=1037183339]
 
+[node name="World" parent="." unique_id=1939525720 instance=ExtResource("3_miinw")]
+
 [node name="Player" parent="." unique_id=2082969390 instance=ExtResource("1_xe7y4")]
-position = Vector2(136, 98)
+position = Vector2(211, 156)
 
 [node name="TargetSlime" parent="." unique_id=717837844 instance=ExtResource("2_v602q")]
-position = Vector2(174, 98)
-
-[node name="World" parent="." unique_id=1939525720 instance=ExtResource("3_miinw")]
+position = Vector2(285, 152)
