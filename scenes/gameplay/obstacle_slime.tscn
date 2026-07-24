@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://3salwh1xrle7"]
+
+[ext_resource type="Texture2D" uid="uid://dwgkajxx4xojh" path="res://assets/sprites/obstacle_slime.png" id="1_cfium"]
+[ext_resource type="Script" uid="uid://5mxlab7n8t4e" path="res://scenes/gameplay/obstacle_slime.gd" id="1_xvah1"]
+[ext_resource type="Texture2D" uid="uid://cvdnyany64enk" path="res://assets/sprites/stunned_obstacle_slime.png" id="2_xvah1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0jdi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cfium")
+}],
+"loop": true,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xvah1")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cfium"]
+radius = 5.0990195
+
+[node name="ObstacleSlime" type="CharacterBody2D" unique_id=2005149442 groups=["obstacles"]]
+script = ExtResource("1_xvah1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=413196800]
+sprite_frames = SubResource("SpriteFrames_n0jdi")
+animation = &"stunned"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=740533934]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_cfium")

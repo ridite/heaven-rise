@@ -27,10 +27,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_uqi6h"]
 radius = 5.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g128x"]
-radius = 17.029387
-
-[node name="TargetSlime" type="CharacterBody2D" unique_id=717837844]
+[node name="TargetSlime" type="CharacterBody2D" unique_id=717837844 groups=["delivery_targets"]]
 script = ExtResource("1_sr3wn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1085800362]
@@ -45,12 +42,3 @@ texture = ExtResource("3_nyggo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567718506]
 shape = SubResource("CircleShape2D_uqi6h")
-
-[node name="delivery_area" type="Area2D" parent="." unique_id=1756230684]
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="delivery_area" unique_id=1394078989]
-shape = SubResource("CircleShape2D_g128x")
-
-[connection signal="area_entered" from="delivery_area" to="." method="_on_delivery_area_area_entered"]
-[connection signal="body_entered" from="delivery_area" to="." method="_on_delivery_area_body_entered"]

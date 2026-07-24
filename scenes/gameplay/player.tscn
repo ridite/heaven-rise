@@ -4,7 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://ch0rq30xb086l" path="res://assets/sprites/ghost.png" id="1_wgl7f"]
 [ext_resource type="Texture2D" uid="uid://bp8ypxkye4tw5" path="res://assets/sprites/ghost_dash.png" id="2_03k2y"]
 [ext_resource type="Script" uid="uid://c7hccvbvqqau5" path="res://scenes/gameplay/sprite_trail.gd" id="3_0j0ot"]
+[ext_resource type="Texture2D" uid="uid://r1omdggb7es" path="res://assets/sprites/stunned_ghost.png" id="4_xwg0q"]
 [ext_resource type="Texture2D" uid="uid://deqc47pjp70eb" path="res://assets/sprites/ghost_shadow.png" id="5_ki2oj"]
+[ext_resource type="Script" uid="uid://bopu6x6xpiokk" path="res://scenes/gameplay/area_2d.gd" id="6_03k2y"]
+[ext_resource type="Texture2D" uid="uid://b1f3gsvgdwbxu" path="res://assets/sprites/stunned_effect1.png" id="8_efdaw"]
+[ext_resource type="Texture2D" uid="uid://bi55oiuhdthwc" path="res://assets/sprites/stunned_effect2.png" id="9_7j5wu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_olumy"]
 animations = [{
@@ -23,21 +27,47 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xwg0q")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hrnqq"]
 radius = 5.0
 height = 16.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ki2oj"]
+radius = 22.022715
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hkk1c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_efdaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7j5wu")
+}],
+"loop": true,
+"name": &"stunned",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=2082969390]
 z_index = 100
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_hrnqq")
+STUN_TIME = 0.2
 
 [node name="GhostSprite" type="AnimatedSprite2D" parent="." unique_id=1451989774]
 sprite_frames = SubResource("SpriteFrames_olumy")
-animation = &"dash"
+animation = &"stunned"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055810596]
 shape = SubResource("CapsuleShape2D_hrnqq")
@@ -49,3 +79,17 @@ texture = ExtResource("2_03k2y")
 [node name="Shadow_Sprite" type="Sprite2D" parent="." unique_id=1692779680]
 position = Vector2(0, 6)
 texture = ExtResource("5_ki2oj")
+
+[node name="DeliveryArea" type="Area2D" parent="." unique_id=935281602]
+script = ExtResource("6_03k2y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeliveryArea" unique_id=1689777388]
+shape = SubResource("CircleShape2D_ki2oj")
+debug_color = Color(0.57678497, 0.55267376, 0.08447602, 0.41960785)
+
+[node name="StunnedEffect" type="AnimatedSprite2D" parent="." unique_id=2102329916]
+position = Vector2(5, -5)
+sprite_frames = SubResource("SpriteFrames_hkk1c")
+animation = &"stunned"
+
+[connection signal="body_entered" from="DeliveryArea" to="." method="_on_area_2d_body_entered"]

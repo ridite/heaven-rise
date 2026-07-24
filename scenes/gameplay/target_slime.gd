@@ -7,13 +7,14 @@ var is_needy: bool = true
 
 func _ready() -> void:
 	sprite.play("needy")
-	
-func _on_delivery_area_body_entered(body: Node2D) -> void:
-	if body.name=="Player":
-		need.modulate.a = 0.0
-		sprite.play("happy")
-		get_tree().create_timer(3.0).timeout.connect(
-			func(): 
-				need.modulate.a = 1.0
-				sprite.play("needy")
-		)
+		
+
+func become_happy() -> void:
+	need.modulate.a = 0.0
+	sprite.modulate.a = 0.9
+	sprite.play("happy")
+	get_tree().create_timer(3.0).timeout.connect(
+		func(): 
+			need.modulate.a = 1.0
+			sprite.play("needy")
+	)
