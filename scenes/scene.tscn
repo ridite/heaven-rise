@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://buhs5c6qums7w"]
+
+[ext_resource type="Script" uid="uid://b34eg3tfc546" path="res://scenes/scene.gd" id="1_4msxo"]
+[ext_resource type="PackedScene" uid="uid://c7j36e27fisun" path="res://scenes/background_tile_map_layer.tscn" id="1_y28bh"]
+[ext_resource type="PackedScene" uid="uid://cl3pbttc1x8cw" path="res://scenes/cave_tile_map_layer.tscn" id="2_ahprl"]
+
+[node name="Scene" type="Node2D" unique_id=679932370]
+script = ExtResource("1_4msxo")
+
+[node name="BackgroundTileMapLayer" parent="." unique_id=1351627564 instance=ExtResource("1_y28bh")]
+
+[node name="CaveTileMapLayer" parent="." unique_id=1465914564 instance=ExtResource("2_ahprl")]
+
+[node name="targets" type="Node2D" parent="." unique_id=416929918]
+
+[node name="obstacles" type="Node2D" parent="." unique_id=176724541]

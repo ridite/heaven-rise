@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1cmr5vwem6i5"]
+
+[ext_resource type="Script" uid="uid://b2ramu6qujb" path="res://scenes/label.gd" id="1_fjeob"]
+
+[node name="FloatingNumber" type="Label" unique_id=740451882]
+offset_right = 40.0
+offset_bottom = 28.0
+script = ExtResource("1_fjeob")

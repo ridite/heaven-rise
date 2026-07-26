@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cl1uqni4mmhq1"]
+
+[ext_resource type="PackedScene" uid="uid://mppfj6kbs4d4" path="res://scenes/easy_screen_1.tscn" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://ckmbcfv0124o7" path="res://scenes/easy_screen_3.tscn" id="1_o64y0"]
+[ext_resource type="PackedScene" uid="uid://dxro0bdgnyjja" path="res://scenes/easy_screen_2.tscn" id="2_k0juu"]
+[ext_resource type="PackedScene" uid="uid://bqqvyif5wqmru" path="res://scenes/screen_4.tscn" id="4_k0juu"]
+
+[node name="World" type="Node2D" unique_id=1939525720]
+
+[node name="EasyScreen1" parent="." unique_id=1634752447 instance=ExtResource("1_4wyf3")]
+
+[node name="EasyScreen2" parent="." unique_id=679932370 instance=ExtResource("2_k0juu")]
+position = Vector2(0, 335)
+script = null
+
+[node name="EasyScreen3" parent="." unique_id=1360618252 instance=ExtResource("1_o64y0")]
+position = Vector2(650, 335)
+script = null
+
+[node name="Screen4" parent="." unique_id=1961908790 instance=ExtResource("4_k0juu")]
+position = Vector2(660, -32)

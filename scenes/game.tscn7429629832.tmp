@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://clv5hlvh551im"]
+
+[ext_resource type="PackedScene" uid="uid://cl1uqni4mmhq1" path="res://scenes/world.tscn" id="2_p57ef"]
+[ext_resource type="PackedScene" uid="uid://njurkhujyd5g" path="res://scenes/player.tscn" id="3_u5sy4"]
+[ext_resource type="Script" uid="uid://qq6lumfm4kmh" path="res://scenes/camera_2d.gd" id="4_gee14"]
+[ext_resource type="PackedScene" uid="uid://cnf05w8f6e855" path="res://scenes/hud.tscn" id="5_0tnpc"]
+
+[node name="Main" type="Node2D" unique_id=1037183339]
+
+[node name="World" parent="." unique_id=1939525720 instance=ExtResource("2_p57ef")]
+position = Vector2(6, 5)
+
+[node name="Player" parent="." unique_id=2082969390 node_paths=PackedStringArray("camera") instance=ExtResource("3_u5sy4")]
+position = Vector2(328, 63)
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2036410336]
+limit_left = 0
+limit_top = 0
+limit_right = 1320
+limit_bottom = 710
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+drag_left_margin = 0.0
+drag_top_margin = 0.0
+drag_right_margin = 0.0
+drag_bottom_margin = 0.0
+script = ExtResource("4_gee14")
+
+[node name="Hud" parent="." unique_id=1980763565 instance=ExtResource("5_0tnpc")]

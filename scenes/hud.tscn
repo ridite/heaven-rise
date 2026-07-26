@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cnf05w8f6e855"]
+
+[ext_resource type="Script" uid="uid://c3wrmoi8wfg15" path="res://scenes/hud.gd" id="1_jitls"]
+[ext_resource type="Texture2D" uid="uid://ixonioxvcmio" path="res://assets/sprites/job_ui.png" id="2_3qdtj"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1980763565]
+script = ExtResource("1_jitls")
+
+[node name="Control" type="Control" parent="." unique_id=1956171283]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1809293279]
+position = Vector2(65, 31)
+texture = ExtResource("2_3qdtj")
+
+[node name="CurrentLabel" type="Label" parent="Control" unique_id=1970036302]
+layout_mode = 1
+offset_left = 84.0
+offset_top = 20.0
+offset_right = 107.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "50"

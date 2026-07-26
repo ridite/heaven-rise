@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b5m70coebsxe4"]
+
+[ext_resource type="Script" uid="uid://b0o66gjfhrsq" path="res://scenes/fail.gd" id="1_iebtw"]
+
+[node name="Fail" type="Control" unique_id=443514741]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iebtw")
+
+[node name="Label" type="Label" parent="." unique_id=1046151033]
+layout_mode = 0
+offset_left = -51.0
+offset_top = -37.0
+offset_right = 49.0
+offset_bottom = -9.0
+theme_override_font_sizes/font_size = 20
+text = "You Failed"
+
+[node name="Button" type="Button" parent="." unique_id=1494398238]
+layout_mode = 0
+offset_left = -63.0
+offset_right = 69.0
+offset_bottom = 31.0
+text = "Return to Home"
+
+[node name="Button2" type="Button" parent="." unique_id=239367546]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 45.0
+offset_right = 69.0
+offset_bottom = 76.0
+text = "Exit
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

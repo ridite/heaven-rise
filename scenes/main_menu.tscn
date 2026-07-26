@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b8ta6t3jv5oqx"]
+
+[ext_resource type="Script" uid="uid://ot1ocuvneisf" path="res://scenes/main_menu.gd" id="1_l6cm7"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_l6cm7"]
+color = Color(0.99646384, 0.99646395, 0.99646395, 1)
+grow_end = -11.0
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ekxnf"]
+color = Color(0, 0.49411765, 1, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_bqqt6"]
+color = Color(0, 0.49411765, 1, 1)
+thickness = 3
+
+[node name="MainMenu" type="Control" unique_id=628710561]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="ButtonManager" type="VBoxContainer" parent="." unique_id=1966879374]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -50.5
+offset_right = 66.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartGame" type="Button" parent="ButtonManager" unique_id=580472462]
+layout_mode = 2
+text = "Start"
+
+[node name="Options" type="Button" parent="ButtonManager" unique_id=394376645]
+visible = false
+layout_mode = 2
+text = "Options"
+
+[node name="Exit" type="Button" parent="ButtonManager" unique_id=497923731]
+layout_mode = 2
+text = "Exit"
+
+[node name="Options" type="Panel" parent="." unique_id=319744290]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.125
+offset_top = -64.75
+offset_right = 78.125
+offset_bottom = 64.75
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="Options" unique_id=1726672217]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close" type="Button" parent="Options" unique_id=2028003463]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -23.125
+offset_bottom = 21.75
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 15
+text = "x"
+
+[node name="sfx" type="HSlider" parent="Options" unique_id=1719330841]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 63.125
+offset_top = -36.0
+offset_right = 152.125
+offset_bottom = 24.0
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_l6cm7")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_ekxnf")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_bqqt6")
+value = 50.0
+
+[node name="Label2" type="Label" parent="Options" unique_id=36224115]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="pressed" from="ButtonManager/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="ButtonManager/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="ButtonManager/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Options/close" to="." method="_on_close_pressed"]

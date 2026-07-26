@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://clv5hlvh551im"]
+
+[ext_resource type="Script" uid="uid://b5yy8icuifwqb" path="res://scenes/game.gd" id="1_p57ef"]
+[ext_resource type="PackedScene" uid="uid://cl1uqni4mmhq1" path="res://scenes/world.tscn" id="2_p57ef"]
+[ext_resource type="PackedScene" uid="uid://njurkhujyd5g" path="res://scenes/player.tscn" id="3_u5sy4"]
+[ext_resource type="Script" uid="uid://qq6lumfm4kmh" path="res://scenes/camera_2d.gd" id="4_gee14"]
+[ext_resource type="PackedScene" uid="uid://cnf05w8f6e855" path="res://scenes/hud.tscn" id="5_0tnpc"]
+[ext_resource type="Script" uid="uid://vl1wlpmdajo0" path="res://scenes/button.gd" id="5_iywne"]
+
+[node name="Main" type="Node2D" unique_id=1037183339]
+script = ExtResource("1_p57ef")
+
+[node name="World" parent="." unique_id=1939525720 instance=ExtResource("2_p57ef")]
+position = Vector2(6, 5)
+
+[node name="Player" parent="." unique_id=2082969390 node_paths=PackedStringArray("camera") instance=ExtResource("3_u5sy4")]
+position = Vector2(328, 63)
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2036410336]
+limit_left = 0
+limit_top = 0
+limit_right = 1320
+limit_bottom = 710
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+drag_left_margin = 0.0
+drag_top_margin = 0.0
+drag_right_margin = 0.0
+drag_bottom_margin = 0.0
+script = ExtResource("4_gee14")
+
+[node name="Hud" parent="." unique_id=1980763565 instance=ExtResource("5_0tnpc")]
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=451769835]
+process_mode = 3
+
+[node name="Button" type="Button" parent="PauseLayer" unique_id=1587919131]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -39.0
+offset_top = 16.0
+offset_right = -13.0
+offset_bottom = 47.0
+grow_horizontal = 0
+text = "||"
+script = ExtResource("5_iywne")
+
+[connection signal="pressed" from="PauseLayer/Button" to="PauseLayer/Button" method="_on_pressed"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b660m5sm1tgbe"]
+
+[ext_resource type="Script" uid="uid://8htsq0l4umr7" path="res://scenes/won.gd" id="1_ix7v3"]
+
+[node name="Won" type="Control" unique_id=2067101385]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ix7v3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1786302003]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -49.5
+offset_right = 73.0
+offset_bottom = 49.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1058829148]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You Won!"
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer" unique_id=619183386]
+layout_mode = 2
+
+[node name="DeliveredLabel" type="Label" parent="VBoxContainer" unique_id=625889268]
+layout_mode = 2
