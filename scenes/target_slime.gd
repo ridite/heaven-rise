@@ -18,7 +18,7 @@ func become_happy() -> void:
 	sprite.modulate.a = 0.5
 	sprite.play("happy")
 	delivered_effect.play()
-	get_tree().create_timer(3.0).timeout.connect(
+	get_tree().create_timer(15.0).timeout.connect(
 		func()->void: 
 			need.modulate.a = 1.0
 			sprite.modulate.a = 1.0

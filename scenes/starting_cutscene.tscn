@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dlsn581626yup"]
+
+[ext_resource type="Script" uid="uid://cheeppsnhxqnw" path="res://scenes/boss.gd" id="1_d4np5"]
+[ext_resource type="Texture2D" uid="uid://mv8qtyhck02d" path="res://assets/sprites/boss_idle.png" id="1_e6xmt"]
+[ext_resource type="Script" uid="uid://b63wx3hmp6vky" path="res://scenes/starting_cutscene.gd" id="1_m4h6m"]
+[ext_resource type="Texture2D" uid="uid://c71nhsjudpklp" path="res://assets/sprites/boss_normal_job.png" id="2_iuwd2"]
+[ext_resource type="Texture2D" uid="uid://b1oi5djnwiyxg" path="res://assets/sprites/boss_angry_job.png" id="2_m4h6m"]
+[ext_resource type="Texture2D" uid="uid://bwkegvdxyxodr" path="res://assets/sprites/particle2.png" id="3_kon06"]
+[ext_resource type="Script" uid="uid://dub5dxcrai71v" path="res://scenes/talkin_ghost.gd" id="4_j57sh"]
+[ext_resource type="Texture2D" uid="uid://c63f65wl74kfc" path="res://assets/sprites/ghost_ui.png" id="5_b40wx"]
+[ext_resource type="Texture2D" uid="uid://daqkspt3nspda" path="res://assets/sprites/ghost_scared.png" id="6_d4np5"]
+[ext_resource type="Texture2D" uid="uid://deqc47pjp70eb" path="res://assets/sprites/ghost_shadow.png" id="7_m4h6m"]
+[ext_resource type="FontFile" uid="uid://cfbt4ry86cnld" path="res://assets/fonts/BoldPixels.ttf" id="8_j57sh"]
+[ext_resource type="Script" uid="uid://qq6lumfm4kmh" path="res://scenes/camera_2d.gd" id="12_1giqw"]
+[ext_resource type="Texture2D" uid="uid://bqow0hyxdcpyw" path="res://assets/sprites/skip_ui.png" id="13_5etyr"]
+[ext_resource type="Texture2D" uid="uid://btby0xx0gc7b5" path="res://assets/sprites/skip_hover.png" id="14_h56ub"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_atiew"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m4h6m")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e6xmt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iuwd2")
+}],
+"loop": true,
+"name": &"speaking",
+"speed": 5.0
+}]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1giqw"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(320, 180, 1)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 10, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbfth"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b40wx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d4np5")
+}],
+"loop": true,
+"name": &"scared",
+"speed": 5.0
+}]
+
+[node name="StartingCutscene" type="Node2D" unique_id=1188431251]
+script = ExtResource("1_m4h6m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=916777414]
+offset_left = -2.0
+offset_top = -6.0
+offset_right = 651.0
+offset_bottom = 369.0
+color = Color(0, 0.26666668, 0.31764707, 1)
+
+[node name="boss" type="Node2D" parent="." unique_id=2046469393]
+position = Vector2(668, 154)
+script = ExtResource("1_d4np5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="boss" unique_id=529315071]
+sprite_frames = SubResource("SpriteFrames_atiew")
+animation = &"angry"
+flip_h = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2059422577]
+position = Vector2(320, 180)
+amount = 25
+texture = ExtResource("3_kon06")
+visibility_rect = Rect2(-320, -180, 660, 360)
+process_material = SubResource("ParticleProcessMaterial_1giqw")
+
+[node name="ghost" type="Node2D" parent="." unique_id=1649521180]
+position = Vector2(129, 157)
+script = ExtResource("4_j57sh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ghost" unique_id=1225916544]
+sprite_frames = SubResource("SpriteFrames_hbfth")
+
+[node name="Sprite2D" type="Sprite2D" parent="ghost" unique_id=1430921265]
+position = Vector2(0, 12)
+scale = Vector2(2, 2)
+texture = ExtResource("7_m4h6m")
+
+[node name="Label" type="Label" parent="." unique_id=1574687851]
+visible = false
+offset_left = 231.0
+offset_top = 138.0
+offset_right = 417.0
+offset_bottom = 161.0
+theme_override_fonts/font = ExtResource("8_j57sh")
+text = "Being dead is not an excuse"
+
+[node name="Label2" type="Label" parent="." unique_id=1871508826]
+visible = false
+offset_left = 221.0
+offset_top = 167.0
+offset_right = 417.0
+offset_bottom = 190.0
+theme_override_fonts/font = ExtResource("8_j57sh")
+text = "There are customers waiting!"
+
+[node name="Label3" type="Label" parent="." unique_id=673036166]
+visible = false
+offset_left = 197.0
+offset_top = 200.0
+offset_right = 456.0
+offset_bottom = 223.0
+theme_override_fonts/font = ExtResource("8_j57sh")
+text = "You can't quit until your bag is empty"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=644098315]
+anchor_mode = 0
+script = ExtResource("12_1giqw")
+
+[node name="Timer" type="Timer" parent="." unique_id=1802036634]
+wait_time = 0.5
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=68572237]
+offset_left = 559.0
+offset_top = 17.0
+offset_right = 623.0
+offset_bottom = 81.0
+texture_normal = ExtResource("13_5etyr")
+texture_hover = ExtResource("14_h56ub")
+
+[connection signal="screamed" from="boss" to="." method="_on_boss_screamed"]
+[connection signal="centered" from="ghost" to="." method="_on_ghost_centered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

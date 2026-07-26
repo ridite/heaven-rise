@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://b5m70coebsxe4"]
 
 [ext_resource type="Script" uid="uid://b0o66gjfhrsq" path="res://scenes/fail.gd" id="1_iebtw"]
+[ext_resource type="Texture2D" uid="uid://dpvui4k5eq01r" path="res://assets/sprites/redo_ui.png" id="2_mjm12"]
+[ext_resource type="FontFile" uid="uid://cfbt4ry86cnld" path="res://assets/fonts/BoldPixels.ttf" id="2_nqidl"]
+[ext_resource type="Texture2D" uid="uid://bpqv08ebwhhaa" path="res://assets/sprites/redo_hover.png" id="3_nqidl"]
+[ext_resource type="Texture2D" uid="uid://bwkegvdxyxodr" path="res://assets/sprites/particle2.png" id="5_2quyr"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_27ouh"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(320, 180, 1)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 10, 0)
 
 [node name="Fail" type="Control" unique_id=443514741]
 layout_mode = 3
@@ -13,30 +25,38 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iebtw")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=336300891]
+layout_mode = 0
+offset_left = -322.0
+offset_top = -188.0
+offset_right = 331.0
+offset_bottom = 187.0
+color = Color(0, 0.26666668, 0.31764707, 1)
+
 [node name="Label" type="Label" parent="." unique_id=1046151033]
 layout_mode = 0
-offset_left = -51.0
-offset_top = -37.0
-offset_right = 49.0
-offset_bottom = -9.0
+offset_left = -117.0
+offset_top = -36.0
+offset_right = 118.0
+offset_bottom = -8.0
+theme_override_fonts/font = ExtResource("2_nqidl")
 theme_override_font_sizes/font_size = 20
-text = "You Failed"
+text = "You will never go to heaven"
 
-[node name="Button" type="Button" parent="." unique_id=1494398238]
+[node name="Button" type="TextureButton" parent="." unique_id=159943886]
 layout_mode = 0
-offset_left = -63.0
-offset_right = 69.0
-offset_bottom = 31.0
-text = "Return to Home"
+offset_left = -36.0
+offset_top = 1.0
+offset_right = 28.0
+offset_bottom = 65.0
+texture_normal = ExtResource("2_mjm12")
+texture_pressed = ExtResource("3_nqidl")
 
-[node name="Button2" type="Button" parent="." unique_id=239367546]
-layout_mode = 0
-offset_left = -63.0
-offset_top = 45.0
-offset_right = 69.0
-offset_bottom = 76.0
-text = "Exit
-"
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1358888444]
+position = Vector2(-2, -8)
+amount = 25
+texture = ExtResource("5_2quyr")
+visibility_rect = Rect2(-320, -180, 660, 360)
+process_material = SubResource("ParticleProcessMaterial_27ouh")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

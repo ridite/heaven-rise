@@ -1,39 +1,126 @@
 [gd_scene format=3 uid="uid://b660m5sm1tgbe"]
 
 [ext_resource type="Script" uid="uid://8htsq0l4umr7" path="res://scenes/won.gd" id="1_ix7v3"]
+[ext_resource type="Texture2D" uid="uid://dpvui4k5eq01r" path="res://assets/sprites/redo_ui.png" id="2_7ifpe"]
+[ext_resource type="Texture2D" uid="uid://bpqv08ebwhhaa" path="res://assets/sprites/redo_hover.png" id="3_jc46y"]
+[ext_resource type="Texture2D" uid="uid://c5g3un76sma5q" path="res://assets/sprites/FINALLY.png" id="4_jc46y"]
+[ext_resource type="Script" uid="uid://drsr4qdnjon72" path="res://scenes/won_ghost.gd" id="5_curva"]
+[ext_resource type="Texture2D" uid="uid://c63f65wl74kfc" path="res://assets/sprites/ghost_ui.png" id="6_r7r0x"]
+[ext_resource type="Texture2D" uid="uid://daqkspt3nspda" path="res://assets/sprites/ghost_scared.png" id="7_be326"]
+[ext_resource type="Texture2D" uid="uid://bdw4ip5ggcts1" path="res://assets/sprites/HALO.png" id="8_be326"]
+[ext_resource type="Texture2D" uid="uid://4i1roous75tr" path="res://assets/sprites/heart_particles.png" id="8_r7r0x"]
 
-[node name="Won" type="Control" unique_id=2067101385]
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ioup"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_r7r0x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_be326")
+}],
+"loop": true,
+"name": &"scared",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_be326"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_6ioup"]
+_data = [Vector2(0.0045871586, 1), 0.0, 0.0, 0, 0, Vector2(0.6605505, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.069351315), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kuvex"]
+curve = SubResource("Curve_6ioup")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_exkki"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+alpha_curve = SubResource("CurveTexture_kuvex")
+anim_offset_max = 1.0
+
+[node name="Won" type="Node2D" unique_id=1332700909]
 script = ExtResource("1_ix7v3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1786302003]
-layout_mode = 1
+[node name="ColorRect" type="ColorRect" parent="." unique_id=999418931]
+offset_left = -2.0
+offset_top = -6.0
+offset_right = 651.0
+offset_bottom = 369.0
+color = Color(0, 0.26666668, 0.31764707, 1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2008137560]
+
+[node name="Button" type="TextureButton" parent="Node2D" unique_id=1268226504]
+offset_left = 288.0
+offset_top = 210.0
+offset_right = 352.0
+offset_bottom = 274.0
+texture_normal = ExtResource("2_7ifpe")
+texture_hover = ExtResource("3_jc46y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D" unique_id=1786302003]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -73.0
-offset_top = -49.5
-offset_right = 73.0
-offset_bottom = 49.5
+offset_left = 240.0
+offset_top = 105.0
+offset_right = 392.0
+offset_bottom = 239.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1058829148]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "You Won!"
-
-[node name="TimeLabel" type="Label" parent="VBoxContainer" unique_id=619183386]
+[node name="TimeLabel" type="Label" parent="Node2D/VBoxContainer" unique_id=619183386]
 layout_mode = 2
 
-[node name="DeliveredLabel" type="Label" parent="VBoxContainer" unique_id=625889268]
+[node name="DeliveredLabel" type="Label" parent="Node2D/VBoxContainer" unique_id=625889268]
 layout_mode = 2
+
+[node name="Finally" type="Sprite2D" parent="Node2D" unique_id=575199042]
+position = Vector2(320, 123)
+texture = ExtResource("4_jc46y")
+
+[node name="ghost" type="Node2D" parent="." unique_id=2147389742]
+position = Vector2(320, 180)
+script = ExtResource("5_curva")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ghost" unique_id=1926387505]
+sprite_frames = SubResource("SpriteFrames_6ioup")
+animation = &"scared"
+
+[node name="Sprite2D" type="Sprite2D" parent="ghost/AnimatedSprite2D" unique_id=548387826]
+position = Vector2(0, -24)
+texture = ExtResource("8_be326")
+
+[node name="Timer" type="Timer" parent="ghost" unique_id=816395947]
+autostart = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1208987416]
+material = SubResource("CanvasItemMaterial_be326")
+position = Vector2(320, 180)
+emitting = false
+amount = 80
+texture = ExtResource("8_r7r0x")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_exkki")
+
+[connection signal="pressed" from="Node2D/Button" to="." method="_on_button_pressed"]
+[connection signal="intro_finished" from="ghost" to="." method="_on_ghost_intro_finished"]

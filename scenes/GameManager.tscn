@@ -7,6 +7,5 @@ script = ExtResource("1_igds5")
 
 [node name="Timer" type="Timer" parent="." unique_id=1338102031]
 wait_time = 2.0
-autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
